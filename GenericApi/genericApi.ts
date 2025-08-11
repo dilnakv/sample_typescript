@@ -1,11 +1,9 @@
-// 1. Generic read-only API response interface
 interface ApiResponse<T> {
-  readonly statusCode: number; // HTTP status code
-  readonly success: string;    // "true" or "false"
-  readonly data: T;            // Generic type payload
+  readonly statusCode: number;
+  readonly success: string;
+  readonly data: T;  
 }
 
-// 2. User and Product types
 type User = {
   id: number;
   name: string;
@@ -18,7 +16,6 @@ type Product = {
   price: number;
 };
 
-// 3. getUser function returning a generic ApiResponse<User>
 function getUser(): ApiResponse<User> {
   return {
     statusCode: 200,
@@ -31,7 +28,6 @@ function getUser(): ApiResponse<User> {
   };
 }
 
-// 4. getProduct function returning a generic ApiResponse<Product>
 function getProduct(): ApiResponse<Product> {
   return {
     statusCode: 200,
@@ -44,7 +40,6 @@ function getProduct(): ApiResponse<Product> {
   };
 }
 
-// Example usage
 const userResponse = getUser();
 console.log("User Response:", userResponse);
 
